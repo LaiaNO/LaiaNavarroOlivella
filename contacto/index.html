@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Que Google y otros buscadores no indexen ni guarden copia -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<!-- No revelar esta URL secreta a otras webs al pulsar enlaces -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="icon" href="../assets/ico/LogoHypercubed.ico">
+<title>Contacto</title>
+<style>
+  /* Paleta de lnavarroolivella.com (src/css/style.scss) */
+  :root{
+    --bg:#1a1a2e;          /* $color-dark-bg */
+    --card:#16213e;        /* $color-card-bg */
+    --ink:#e9ecef;
+    --muted:#adb5bd;
+    --green:#5a8a5a;       /* $color-accent */
+    --green-hover:#4a7a4a; /* $color-accent-hover */
+    --gold:#c0974b;        /* $color-gold */
+    --gold-hover:#a07a38;
+    --line:rgba(192,151,75,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  }
+  .oculto{display:none!important}
+
+  /* ---------- Tarjeta ---------- */
+  .tarjeta{
+    max-width:420px; margin:24px auto; background:var(--card);
+    border:1px solid #2a3556; border-radius:20px; overflow:hidden;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  .cabecera{
+    text-align:center; padding:34px 20px 24px;
+    background:radial-gradient(120% 90% at 50% 0%, #22305a 0%, var(--card) 70%);
+    border-bottom:1px solid var(--line);
+  }
+  .avatar{
+    width:96px;height:96px;border-radius:50%;margin:0 auto 16px;
+    background:#1a1a2e; border:2px solid var(--gold);
+    box-shadow:0 0 0 5px rgba(192,151,75,.12);
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:700;letter-spacing:1px;color:var(--gold);overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .nombre{font-size:23px;font-weight:700;line-height:1.2;color:#fff}
+  .cargo{font-size:16px;color:var(--green);margin-top:6px;font-weight:500}
+  .org{font-size:13.5px;color:var(--muted);margin-top:4px;white-space:pre-line;line-height:1.45}
+
+  .datos{list-style:none;padding:4px 0}
+  .datos li a, .datos li div{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 20px;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .datos li:last-child a, .datos li:last-child div{border-bottom:none}
+  .datos li a:active{background:rgba(255,255,255,.03)}
+  .datos .ico{
+    flex:0 0 38px;height:38px;border-radius:50%;
+    color:var(--gold); border:1px solid rgba(192,151,75,.35);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .datos .ico svg{width:17px;height:17px}
+  .datos .txt{min-width:0}
+  .datos .etq{font-size:12px;color:var(--muted)}
+  .datos .val{font-size:15px;word-break:break-word}
+
+  .botones{padding:18px 20px 24px;display:grid;gap:12px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:15px;border-radius:12px;
+    font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;
+    font-family:inherit; -webkit-tap-highlight-color:transparent;
+    transition:background-color .2s, color .2s, transform .1s;
+  }
+  .btn svg{width:20px;height:20px}
+  .btn-principal{background:var(--green);color:#fff;border:1px solid var(--green)}
+  .btn-principal:active{background:var(--green-hover)}
+  .btn-secundario{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  .btn-secundario:active{background:var(--gold);color:#fff}
+  .btn:active{transform:scale(.98)}
+
+  .pie{text-align:center;font-size:12px;color:var(--muted);margin:0 0 24px}
+
+  /* ---------- Avisos (ordenador / enlace no válido) ---------- */
+  .aviso{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:40px;color:var(--muted);
+  }
+  .aviso svg{width:56px;height:56px;color:var(--gold);margin-bottom:18px}
+  .aviso h1{font-size:22px;color:#fff;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- Vista para ordenador / tablet -->
+<section id="aviso" class="aviso oculto">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+  <h1>No disponible para ordenadores</h1>
+  <p>Abre este enlace desde tu teléfono móvil.</p>
+</section>
+
+<!-- Vista móvil -->
+<main id="tarjeta" class="tarjeta oculto">
+  <header class="cabecera">
+    <div class="avatar" id="avatar"></div>
+    <div class="nombre" id="nombre"></div>
+    <div class="cargo" id="cargo"></div>
+    <div class="org" id="org"></div>
+  </header>
+
+  <ul class="datos" id="datos"></ul>
+
+  <div class="botones">
+    <button class="btn btn-principal" id="btnGuardar" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Guardar contacto
+    </button>
+    <a class="btn btn-secundario" id="btnEnviar" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Enviarme tus datos
+    </a>
+  </div>
+</main>
+<p class="pie oculto" id="pie"></p>
+
+<script>
+/* =====================================================================
+   1) DATOS CIFRADOS
+   Pega aquí el texto que te da cifrar.html (NO pegues la clave).
+   En GitHub solo se verá este texto ilegible.
+   ===================================================================== */
+const CIFRADO = "yHpmtfuheVyPNNOSnnK_Q3CuE85KTgqZ-pbR9uBh6N9Zx66pNF8K3xZQNxjmTW1Wl8nlrzZSZ5yqbojkSOgulPxSD-2sy5lp4daePsejmKOTHluSw5ylNxwouY8yG4DOA31vJjRhg81Zj0z1gkuTU1qgKkr1FIXFpbJV9tkMlZr9-CfIvLPbCsrHqkWdfYw1jWdtn7xW6kDqz3wwtBw5Axa58jeMTKYBKYRakJM8iUOKtRZ6ojtPV0FZV5aEL9KwZLm8fGLDLXUq8E-ZkJWx0QqVTlr4IFjXsa5zBpdJ9gT-I6cNo4rsDnD6vOmMqAf8Pkgm2HRgkPjg9XA5B44ClIjgstZyDdxCwvgwGMl7RxFYgbx85NlkyzElc4j87pZMdgfnhcn3aP8nzKV9EXb63YLe-_IPsfKTbhYDNpKnJXntOceusN_vsw2Or-EIF-9WNsf-qpCiRE_4MfMhS8v-90p8CCfc7K2FbJ1V53huEjgKXM2rC18INCE03lygKz_cMPNZBac";
+
+/* =====================================================================
+   2) PLANTILLA DEL CORREO que recibirás (botón "Enviarme tus datos")
+      {nombre} se sustituye por tu nombre.
+   ===================================================================== */
+const CORREO = {
+  asunto: "Contacto desde tu tarjeta digital",
+  cuerpo:
+`Hola {nombre},
+
+Te escribo después de ver tu tarjeta de contacto.
+
+Nombre y apellidos:
+Institución / empresa:
+Cargo:
+Teléfono:
+Correo electrónico:
+
+Motivo del contacto:
+
+
+Un saludo,
+`
+};
+
+/* ===================================================================== */
+
+let CONTACTO = null, email = "", nombreCompleto = "";
+
+// ---------- Descifrado (AES-GCM, la clave va en el enlace tras #k=) ----------
+function b64uDecode(s){
+  s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "=";
+  return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+}
+async function descifrar(){
+  const m = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  if (!m || !window.crypto || !crypto.subtle) return null;
+  try{
+    const clave = await crypto.subtle.importKey("raw", b64uDecode(m[1]), "AES-GCM", false, ["decrypt"]);
+    const datos = b64uDecode(CIFRADO);
+    const plano = await crypto.subtle.decrypt({name:"AES-GCM", iv:datos.slice(0,12)}, clave, datos.slice(12));
+    return JSON.parse(new TextDecoder().decode(plano));
+  }catch(e){ return null; }
+}
+
+// ---------- ¿Es un móvil? ----------
+// Pantalla táctil + lado corto <= 600 px. Tablets y ordenadores ven el aviso.
+function esMovil(){
+  const tactil = window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+  const ladoCorto = Math.min(window.screen.width, window.screen.height);
+  return tactil && ladoCorto <= 600;
+}
+
+// ---------- Pintar tarjeta ----------
+const ICONOS = {
+  tel:  '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+  web:  '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  in:   '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  pin:  '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
+};
+function icono(k){
+  return '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONOS[k]+'</svg></span>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fila(k, etiqueta, valor, href){
+  const dentro = icono(k)+'<span class="txt"><span class="etq">'+etiqueta+'</span><br><span class="val">'+esc(valor)+'</span></span>';
+  return href
+    ? '<li><a href="'+esc(href)+'"'+(href.startsWith("http")?' target="_blank" rel="noopener noreferrer"':'')+'>'+dentro+'</a></li>'
+    : '<li><div>'+dentro+'</div></li>';
+}
+
+function pintar(){
+  document.title = nombreCompleto + " · Contacto";
+  document.getElementById("nombre").textContent = nombreCompleto;
+  document.getElementById("cargo").textContent  = CONTACTO.cargo;
+  document.getElementById("org").textContent    = [CONTACTO.organizacion, CONTACTO.departamento].filter(Boolean).join("\n");
+
+  const av = document.getElementById("avatar");
+  if (CONTACTO.foto){ av.innerHTML = '<img src="'+esc(CONTACTO.foto)+'" alt="">'; }
+  else { av.textContent = (CONTACTO.nombre[0]||"") + (CONTACTO.apellidos[0]||""); }
+
+  let html = "";
+  if (CONTACTO.telefono) html += fila("tel","Teléfono",CONTACTO.telefono,"tel:"+CONTACTO.telefono.replace(/\s+/g,""));
+  if (email)             html += fila("mail","Correo",email,"mailto:"+email);
+  if (CONTACTO.web)      html += fila("web","Web",CONTACTO.web.replace(/^https?:\/\//,""),CONTACTO.web);
+  if (CONTACTO.linkedin) html += fila("in","LinkedIn","Ver perfil",CONTACTO.linkedin);
+  if (CONTACTO.ciudad)   html += fila("pin","Ubicación",CONTACTO.ciudad,null);
+  document.getElementById("datos").innerHTML = html;
+
+  // Botón "Enviarme tus datos" -> mailto con plantilla
+  const btnEnviar = document.getElementById("btnEnviar");
+  if (email){
+    btnEnviar.href = "mailto:"+email
+      + "?subject="+encodeURIComponent(CORREO.asunto)
+      + "&body="+encodeURIComponent(CORREO.cuerpo.replace(/\{nombre\}/g, CONTACTO.nombre||""));
+  } else {
+    btnEnviar.classList.add("oculto");
+  }
+
+  document.getElementById("pie").textContent = "© " + new Date().getFullYear() + " " + nombreCompleto;
+}
+
+// ---------- vCard (.vcf) ----------
+function v(s){ // escapado según RFC 2426
+  return String(s||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+}
+function crearVCard(){
+  const L = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:"+v(CONTACTO.apellidos)+";"+v(CONTACTO.nombre)+";;;",
+    "FN:"+v(nombreCompleto)
+  ];
+  if (CONTACTO.organizacion) L.push("ORG:"+v(CONTACTO.organizacion)+(CONTACTO.departamento?";"+v(CONTACTO.departamento):""));
+  if (CONTACTO.cargo)        L.push("TITLE:"+v(CONTACTO.cargo));
+  if (CONTACTO.telefono)     L.push("TEL;TYPE=CELL,VOICE:"+CONTACTO.telefono.replace(/\s+/g,""));
+  if (email)                 L.push("EMAIL;TYPE=INTERNET,WORK:"+email);
+  if (CONTACTO.web)          L.push("URL:"+CONTACTO.web);
+  if (CONTACTO.linkedin){
+    L.push("X-SOCIALPROFILE;TYPE=linkedin:"+CONTACTO.linkedin);
+    if (!CONTACTO.web) L.push("URL:"+CONTACTO.linkedin);
+  }
+  if (CONTACTO.ciudad)       L.push("ADR;TYPE=WORK:;;;"+v(CONTACTO.ciudad)+";;;");
+  if (CONTACTO.nota)         L.push("NOTE:"+v(CONTACTO.nota));
+  L.push("END:VCARD");
+  return L.join("\r\n")+"\r\n";
+}
+function guardarContacto(){
+  const blob = new Blob([crearVCard()], {type:"text/vcard;charset=utf-8"});
+  const url  = URL.createObjectURL(blob);
+  const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (esIOS){
+    // En iPhone, abrir el vCard muestra directamente "Crear contacto nuevo"
+    window.location.href = url;
+  } else {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nombreCompleto.replace(/\s+/g,"_")+".vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+}
+
+// ---------- Arranque ----------
+function mostrarAviso(titulo, texto){
+  document.querySelector("#aviso h1").textContent = titulo;
+  document.querySelector("#aviso p").textContent  = texto;
+  document.getElementById("aviso").classList.remove("oculto");
+}
+(async function(){
+  if (!esMovil()){
+    mostrarAviso("No disponible para ordenadores", "Abre este enlace desde tu teléfono móvil.");
+    return;
+  }
+  CONTACTO = await descifrar();
+  if (!CONTACTO){
+    mostrarAviso("No disponible", "Este enlace no es válido o ha caducado.");
+    return;
+  }
+  CONTACTO = Object.assign({nombre:"",apellidos:"",cargo:"",organizacion:"",departamento:"",
+    telefono:"",email:"",web:"",linkedin:"",ciudad:"",foto:"",nota:""}, CONTACTO);
+  email = CONTACTO.email;
+  nombreCompleto = [CONTACTO.nombre, CONTACTO.apellidos].filter(Boolean).join(" ");
+  pintar();
+  document.getElementById("btnGuardar").addEventListener("click", guardarContacto);
+  document.getElementById("tarjeta").classList.remove("oculto");
+  document.getElementById("pie").classList.remove("oculto");
+})();
+</script>
+</body>
+</html>
