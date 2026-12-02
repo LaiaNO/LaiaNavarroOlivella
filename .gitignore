@@ -149,3 +149,5 @@ dist
 
 public
 node_modules
+# Herramienta local para cifrar la tarjeta de contacto (NO publicar)
+privado/
